@@ -1,0 +1,16 @@
+# Conda environment for building/serving the website locally.
+# Works on both macOS (arm64/x86_64) and Linux: the `compilers` metapackage
+# pulls in clang on macOS and gcc on Linux, needed to build native gem extensions.
+#
+#   conda env create -f conda-env.yaml
+#   conda activate nca-website
+#   gem install bundler -v 1.17.2   # version that Gemfile.lock was written with
+#   bundle install
+#
+# ImageMagick must also be installed on the system (brew / apt); see README.md.
+name: nca-website
+channels:
+  - conda-forge
+dependencies:
+  - ruby=2.7.2
+  - compilers
