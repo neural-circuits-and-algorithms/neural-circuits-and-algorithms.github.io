@@ -67,14 +67,20 @@ To just build the static site into `_site/` without serving, run `bundle exec je
 
 # Deploy
 
-No automated deployment is set up. To deploy, from the root folder of an up-to-date `main` branch with no
-uncommitted or untracked files, run:
-```bash
-git checkout main
-git pull
-./bin/deploy
-```
-This builds the site and force-pushes the result to the `gh-pages` branch, which GitHub Pages serves.
+Deployment is automatic: the [Build and deploy site](.github/workflows/deploy.yml) GitHub Actions workflow
+builds the site and publishes it to GitHub Pages whenever changes land on `main` (usually by merging a pull
+request). The same workflow builds every pull request as a check, so a broken build shows up on the PR before
+it is merged. Progress and errors are visible in the repo's **Actions** tab.
+
+To re-deploy without a new commit, run the workflow manually from the **Actions** tab ("Run workflow").
+
+<details><summary>Legacy manual deploy (fallback only)</summary>
+
+Before the workflow existed, the site was deployed by running `./bin/deploy` from an up-to-date `main`, which
+builds locally and force-pushes the result to the `gh-pages` branch. This only takes effect if
+Settings → Pages → Source is switched back to "Deploy from a branch" (`gh-pages`).
+
+</details>
 
 # Beginner's Guide to Making a Change and Opening a PR
 
