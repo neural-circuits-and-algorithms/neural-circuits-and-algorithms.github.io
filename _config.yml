@@ -132,6 +132,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - conda-env.yaml
 keep_files:
   - CNAME
   - .nojekyll
