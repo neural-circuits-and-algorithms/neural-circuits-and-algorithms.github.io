@@ -689,6 +689,42 @@ h2.category {
   }
 }
 
+// People pages on narrow screens (phones, small tablets): keep photo and name
+// side by side, and put the bio below them at full width.
+@media (max-width: 767.98px) {
+  .people .person {
+    flex-wrap: wrap;
+
+    .photo {
+      height: 96px;
+      width: 96px;
+      margin-right: 16px;
+    }
+
+    .name-position {
+      // Room beside the photo (96px + 16px margin); fills the row when there is
+      // no photo (Past members).
+      flex: 1 1 calc(100% - 112px);
+      min-width: 0;
+      margin-right: 0;
+
+      .name {
+        font-size: 22px;
+      }
+
+      .position {
+        font-size: 16px;
+      }
+    }
+
+    .bio {
+      flex-basis: 100%;
+      max-width: 100%;
+      margin-top: 16px;
+    }
+  }
+}
+
 // Rouge Color Customization
 figure.highlight {
   margin: 0 0 1rem;
